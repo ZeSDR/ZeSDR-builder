@@ -1,0 +1,50 @@
+#
+# toolchain_defconfig: Buildroot for the builder image's Linux toolchain
+#
+# Copyright (c) 2026 Milosch Meriac <meriac@bitqan.ae>
+#    developed at Bitqan Systems Design (bitqan.ae)
+#         From Idea to Manufacturable Product
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The toolchain alone, made into an SDK by make sdk: Cortex-A9 with NEON,
+# EABIhf, musl and Buildroot's default gcc and binutils, its kernel headers
+# those of the kernel ZeSDR builds (linux-7.3.6, which the Makefile fetches
+# into the download directory and checks against SHA256SUMS), and Go's release
+# for this machine; Buildroot checks every other download against its own
+# hashes. ZeSDR's Linux takes it as an external toolchain with the same
+# architecture, gcc, headers and C library, which Buildroot checks there. No
+# root filesystem and no package beyond the toolchain is built.
+
+BR2_arm=y
+BR2_cortex_a9=y
+BR2_ARM_ENABLE_NEON=y
+BR2_ARM_ENABLE_VFP=y
+BR2_ARM_FPU_NEON=y
+BR2_ARM_EABIHF=y
+
+BR2_TOOLCHAIN_BUILDROOT_MUSL=y
+BR2_KERNEL_HEADERS_VERSION=y
+BR2_DEFAULT_KERNEL_VERSION="7.3.6"
+BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_6_19=y
+
+BR2_INIT_NONE=y
+BR2_SYSTEM_BIN_SH_NONE=y
+# BR2_PACKAGE_BUSYBOX is not set
+# BR2_TARGET_ROOTFS_TAR is not set
+
+BR2_PACKAGE_HOST_GO=y
+BR2_PACKAGE_HOST_GO_BIN=y
