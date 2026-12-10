@@ -30,7 +30,7 @@ built for amd64 and arm64, both under one name.
 The build runs on Linux and on macOS, with GNU make and podman:
 
 ```sh
-make depend     # podman, curl and git, installed when missing (apt on Linux, Homebrew on macOS)
+make depend     # podman, curl and git, on Linux uidmap too, installed when missing (apt, or Homebrew on macOS)
 make image      # the image for this computer's architecture
 make shell      # bash in the image, the working directory bound
 ```
